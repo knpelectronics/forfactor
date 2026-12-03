@@ -1,5 +1,30 @@
 ---
-interface Props { eyebrow:string; title:string; intro:string; crumbs?:[string,string][] }
-const {eyebrow,title,intro,crumbs=[]}=Astro.props;
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro: string;
+  crumbs?: [string, string][];
+  action?: { label: string; href: string };
+}
+const { eyebrow, title, intro, crumbs = [], action } = Astro.props;
 ---
-<section class="page-hero"><div class="shell reveal">{crumbs.length>0&&<nav class="breadcrumbs" aria-label="Breadcrumb">{crumbs.map(([label,href],i)=><>{i>0&&' / '}<a href={href}>{label}</a></>)}</nav>}<p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p class="lede">{intro}</p></div></section>
+<section class="page-hero">
+  <div class="shell">
+    {crumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol role="list">
+          {crumbs.map(([label, href], index) => (
+            <li>
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {index === crumbs.length - 1 ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <p class="lede">{intro}</p>
+    {action && <a class="button" href={action.href}>{action.label} <span aria-hidden="true">↗</span></a>}
+  </div>
+</section>

@@ -1,6 +1,23 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Contact" description="Contact Forfactor Pty Ltd about the company, its products or potential opportunities."><PageHero eyebrow="Contact" title="Start a useful conversation." intro="For company, product and general enquiries, email the Forfactor team."/>
-<section class="section"><div class="shell contact-card"><p class="eyebrow">Email us</p><a class="email-link" href="mailto:hello@forfactor.com">hello@forfactor.com</a><p class="legal">This link opens your preferred email application. Forfactor does not use a web contact form or collect form submissions on this site.</p></div></section>
-<section class="section tight"><div class="shell facts"><div class="fact"><small>Company</small><strong>FORFACTOR PTY LTD</strong></div><div class="fact"><small>ACN</small><strong>704 173 624</strong></div><div class="fact"><small>Location</small><strong>Australia</strong></div></div></section></BaseLayout>
+<BaseLayout title="Contact" description="Email Forfactor Pty Ltd about the company, its products or partnerships.">
+  <PageHero title="Contact Forfactor" intro="Email us for company, product and partnership enquiries." />
+
+  <section class="section" aria-labelledby="email">
+    <div class="shell">
+      <div class="contact-card">
+        <h2 class="eyebrow" id="email">Email Forfactor</h2>
+        <a class="email-link" href="mailto:hello@forfactor.com">hello@forfactor.com</a>
+        <p>Include the product name if your enquiry is about a specific product.</p>
+      </div>
+
+      <dl class="facts">
+        <div class="fact"><dt>Company</dt><dd>FORFACTOR PTY LTD</dd></div>
+        <div class="fact"><dt>ACN</dt><dd>704 173 624</dd></div>
+        <div class="fact"><dt>Based in</dt><dd>Australia</dd></div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

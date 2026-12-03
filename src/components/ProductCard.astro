@@ -1,16 +1,21 @@
 ---
-interface Props { number:string; name:string; description:string; href:string; status?:string; featured?:boolean }
-const {number,name,description,href,status,featured=false}=Astro.props;
-const officialLogos: Record<string,string> = {
-  Keenout: 'https://www.keenout.com.au/brand/keenout-logo-master.png',
-  Pronovo: 'https://www.pronovo.org/app-icon-512.png'
-};
-const logo = officialLogos[name];
-const category = number.replace(/^\d+\s*\/\s*/, '');
+import type { Product } from '../data/products';
+
+interface Props { product: Product; heading: 'h2' | 'h3' }
+const { product, heading: Heading } = Astro.props;
 ---
-<a class:list={['product-card',`product-${name.toLowerCase()}`,{featured}]} href={href}>
-  <div class="product-top"><span class="number">{category}</span>{status && <span class="status">{status}</span>}</div>
-  <div class="product-symbol" aria-hidden="true">{logo ? <img class="product-logo" src={logo} alt="" width="160" height="160" loading="lazy" decoding="async"/> : <span class="heela-wordmark">HEELA</span>}</div>
-  <div class="product-copy"><h3>{name}</h3><p>{description}</p></div>
-  <span class="card-link">Explore product</span>
-</a>
+<li class:list={['product-card', `product-${product.name.toLowerCase()}`]}>
+  <div class="product-art">
+    {'artwork' in product
+      ? <img {...product.artwork} alt="" loading="lazy" decoding="async" />
+      : <span aria-hidden="true">Heela</span>}
+  </div>
+  <div class="product-content">
+    <p class="product-category">{product.category}</p>
+    <Heading class="product-name">{product.name}</Heading>
+    <p class="product-audience">{product.audience}</p>
+    <p class="product-description">{product.description}</p>
+    <p class="product-status" data-available={product.name !== 'Heela'}>{product.availability}</p>
+    <a class="card-link" href={product.href}>{product.action} <span aria-hidden="true">{product.name === 'Snipadoo' ? '↗' : '→'}</span></a>
+  </div>
+</li>

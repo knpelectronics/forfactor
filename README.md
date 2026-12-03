@@ -27,33 +27,25 @@ In GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 
 Before pointing DNS to GitHub, verify the domain in **GitHub account Settings → Pages → Add a domain** and add the unique TXT record GitHub provides. Do not invent or reuse a verification token.
 
-## DNS: current state and required change
+## DNS and HTTPS
 
-Live DNS observed on 17 November 2026:
+Authoritative GoDaddy DNS verified on 3 December 2026:
 
-- `forfactor.com` has GoDaddy parking A records `15.197.225.128` and `3.33.251.168`.
-- `www.forfactor.com` is a CNAME to `forfactor.com`.
-- Mail currently uses Zoho MX records and a Zoho SPF record.
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `knpelectronics.github.io` |
 
-Do not delete or replace mail records as part of the website cutover. No DNS change has been made by this repository.
+GitHub Pages uses `www.forfactor.com` as its custom domain, with **Enforce HTTPS** enabled. GitHub provisions the certificate for both hostnames and redirects apex and HTTP requests to `https://www.forfactor.com`.
 
-### Option A — keep DNS at GoDaddy
+If both hosts resolve to Pages but serve the default `*.github.io` certificate, check **Settings → Pages → Custom domain**. On 3 December 2026, removing and immediately re-adding `www.forfactor.com` restarted certificate provisioning. When GitHub approves the certificate, enable **Enforce HTTPS** and retest both hosts and both schemes using ordinary certificate validation. Verify redirect destinations with a nested path and query string. Existing edge-cached HTTP responses can linger until their cache entries expire.
 
-After the repository exists and its Pages custom domain is set, use these records. For a repository under `knpelectronics`, the CNAME target is `knpelectronics.github.io`.
+The domain’s MX and SPF records support Zoho email.
 
-| Type | Name | Value | TTL |
-| --- | --- | --- | --- |
-| A | `@` | `185.199.108.153` | 1 hour |
-| A | `@` | `185.199.109.153` | 1 hour |
-| A | `@` | `185.199.110.153` | 1 hour |
-| A | `@` | `185.199.111.153` | 1 hour |
-| CNAME | `www` | `knpelectronics.github.io` | 1 hour |
-
-Remove only the two existing GoDaddy parking A records when adding GitHub's four A records. Replace `www → forfactor.com` with `www → knpelectronics.github.io`. Do not add the repository name to the CNAME. Keep all MX/TXT records until an email migration is deliberately performed.
-
-With `www.forfactor.com` configured as the Pages custom domain and both hostnames pointed to Pages, GitHub redirects the apex to `https://www.forfactor.com`. GitHub also redirects the default Pages URL to the configured custom domain. HTTPS may take up to 24 hours to become available.
-
-### Option B — move DNS management to Cloudflare
+### Optional Cloudflare DNS migration for email routing
 
 Cloudflare DNS is the simplest route if free Cloudflare Email Routing is required. This changes authoritative DNS management, not the registrar: the domain remains registered at GoDaddy.
 
@@ -61,7 +53,7 @@ Cloudflare DNS is the simplest route if free Cloudflare Email Routing is require
 2. Compare every imported A, CNAME, MX and TXT record with GoDaddy. Correct omissions before continuing.
 3. At GoDaddy, replace only the domain's nameservers with the two nameservers Cloudflare assigns.
 4. Wait until Cloudflare reports the zone active.
-5. Add the same four GitHub A records for `@` and the `www` CNAME shown above. Use **DNS only** (grey cloud) while GitHub verifies and provisions HTTPS.
+5. Add the same four GitHub A records for `@` and the `www` CNAME listed above. Use **DNS only** (grey cloud) while GitHub verifies and provisions HTTPS.
 6. Keep mail records unchanged unless completing the separate email migration below.
 
 Do not run both GoDaddy and Cloudflare as authoritative DNS. The nameservers decide which zone is active.
@@ -101,7 +93,7 @@ No verification token is committed; add one only after Google provides it.
 
 ## Keenout domain strategy
 
-Live checks on 17 November 2026 showed both `keenout.com` and `keenout.com.au` redirecting permanently to `https://www.keenout.com.au/`. This is consistent with `.com.au` as the primary site. Forfactor links to `https://keenout.com.au`, which resolves to that canonical destination.
+Live checks on 17 November 2026 showed both `keenout.com` and `keenout.com.au` redirecting permanently to `https://www.keenout.com.au/`. This is consistent with `.com.au` as the primary site. Forfactor links directly to the canonical Keenout website.
 
 This confirms public redirect behaviour, not legal ownership. Do not change either domain or DNS without explicit approval. Keep one content origin, permanent redirects from the secondary domain, a self-referencing canonical on the primary site, and consistent link destinations to consolidate search signals.
 
@@ -117,12 +109,10 @@ This confirms public redirect behaviour, not legal ownership. Do not change eith
 
 ## Adding a product
 
-1. Add `src/pages/products/<slug>.astro`.
-2. Add a card to the products page and, if featured, the homepage.
-3. Add navigation/footer links where useful.
-4. Include factual copy and `BreadcrumbList` structured data.
-5. Add the route to `scripts/validate-build.mjs`.
-6. Run `npm run check` and review the generated page.
+1. Add its audience, description, verified availability and destination in `src/data/products.ts`. The homepage, Products and footer share this catalogue.
+2. Use approved artwork. The current cards use Keenout’s public homepage photograph, Pronovo’s public app icon and Snipadoo’s approved collection image.
+3. For a Forfactor detail page, add `src/pages/products/<slug>.astro` with a breadcrumb and factual structured data, then add the route to `scripts/validate-build.mjs`.
+4. Run `npm run check` and review the rendered cards and destination links.
 
 ## Updating company information
 
@@ -131,10 +121,10 @@ Organization data lives in `src/layouts/BaseLayout.astro`. Footer details live i
 ## External launch checklist
 
 - [ ] GitHub domain ownership verified with the unique TXT token.
-- [ ] Pages source set to GitHub Actions and custom domain set to `www.forfactor.com`.
-- [ ] DNS change approved and applied using one option above.
-- [ ] HTTPS enforced after certificate issuance.
-- [ ] Apex, HTTP and default Pages URLs redirect to canonical HTTPS `www`.
+- [x] Pages source set to GitHub Actions and custom domain set to `www.forfactor.com`.
+- [x] Both hostnames point to GitHub Pages.
+- [x] HTTPS enforced after certificate issuance.
+- [x] Apex, HTTP and default Pages URLs redirect to canonical HTTPS `www`.
 - [ ] Mail delivery tested before and after any mail migration.
 - [ ] Search Console property verified and sitemap submitted.
 - [ ] Public company name, ACN, country and contact email rechecked for Apple Developer organisation enrolment. The site supports legitimacy checks but cannot guarantee approval.

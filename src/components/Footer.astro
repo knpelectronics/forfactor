@@ -1,10 +1,32 @@
 ---
 import ForfactorLogo from './ForfactorLogo.astro';
+import { products } from '../data/products';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer"><div class="shell"><div class="footer-grid">
-  <div class="footer-brand"><a class="wordmark footer-wordmark forfactor-wordmark" href="/"><ForfactorLogo footer /></a><p>Useful technology,<br/><em>built with intent.</em></p><p class="legal">FORFACTOR PTY LTD · ACN 704 173 624<br/>Australia</p></div>
-  <div class="footer-col"><h2>Company</h2><a href="/about/">About</a><a href="/products/">Products</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
-  <div class="footer-col"><h2>Products</h2><a href="/products/keenout/">Keenout</a><a href="/products/heela/">Heela</a><a href="/products/pronovo/">Pronovo</a></div>
-  <div class="footer-col"><h2>Connect</h2><a href="mailto:hello@forfactor.com">hello@forfactor.com</a><a href="https://keenout.com.au" rel="external">Visit Keenout</a><a href="https://pronovo.org" rel="external">Visit Pronovo</a></div>
-</div><div class="footer-bottom"><span>© {year} Forfactor Pty Ltd. All rights reserved.</span><span>Useful technology, built with intent.</span></div></div></footer>
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="/" aria-label="Forfactor home"><ForfactorLogo footer /></a>
+        <p class="footer-tagline">Useful tech. <em>Real life.</em></p>
+        <p class="footer-details">FORFACTOR PTY LTD<br />ACN 704 173 624 · Australia</p>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+      <div class="footer-col">
+        <h2>Products</h2>
+        <a href="/products/">All products</a>
+        {Object.values(products).map((product) => <a href={product.href}>{product.name}</a>)}
+      </div>
+      <div class="footer-col footer-contact">
+        <h2>Contact</h2>
+        <a href="mailto:hello@forfactor.com">hello@forfactor.com</a>
+        <a href="/contact/">Contact details</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© {year} Forfactor Pty Ltd. All rights reserved.</p>
+  </div>
+</footer>
