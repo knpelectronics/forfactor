@@ -109,14 +109,14 @@ This confirms public redirect behaviour, not legal ownership. Do not change eith
 
 ## Adding a product
 
-1. Add its audience, description, verified availability and destination in `src/data/products.ts`. The homepage, Products and footer share this catalogue.
+1. Add a short description that makes the audience clear, plus verified availability and a destination in `src/data/products.ts`. The homepage, Products and footer share this catalogue.
 2. Use approved artwork. The current cards use Keenout’s public homepage photograph, Pronovo’s public app icon and Snipadoo’s approved collection image.
 3. For a Forfactor detail page, add `src/pages/products/<slug>.astro` with a breadcrumb and factual structured data, then add the route to `scripts/validate-build.mjs`.
 4. Run `npm run check` and review the rendered cards and destination links.
 
 ## Updating company information
 
-Organization data lives in `src/layouts/BaseLayout.astro`. Footer details live in `src/components/Footer.astro`; facts also appear on About and Contact. Update every factual occurrence and do not add an ABN until confirmed.
+Organization data lives in `src/layouts/BaseLayout.astro`. Check `src/components/Footer.astro`, About and Contact when company details change.
 
 ## External launch checklist
 

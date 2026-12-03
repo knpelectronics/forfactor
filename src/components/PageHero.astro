@@ -1,12 +1,11 @@
 ---
 interface Props {
-  eyebrow?: string;
   title: string;
-  intro: string;
+  intro?: string;
   crumbs?: [string, string][];
   action?: { label: string; href: string };
 }
-const { eyebrow, title, intro, crumbs = [], action } = Astro.props;
+const { title, intro, crumbs = [], action } = Astro.props;
 ---
 <section class="page-hero">
   <div class="shell">
@@ -22,9 +21,9 @@ const { eyebrow, title, intro, crumbs = [], action } = Astro.props;
         </ol>
       </nav>
     )}
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
-    <p class="lede">{intro}</p>
-    {action && <a class="button" href={action.href}>{action.label} <span aria-hidden="true">↗</span></a>}
+    {intro && <p class="lede">{intro}</p>}
+    <slot />
+    {action && <a class="button" href={action.href}>{action.label}</a>}
   </div>
 </section>

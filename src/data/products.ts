@@ -1,10 +1,8 @@
 export const products = {
   keenout: {
     name: 'Keenout',
-    category: 'Software · Social',
-    availability: 'Live on the web',
-    audience: 'For people looking for things to do locally',
-    description: 'Find local events, meet people through shared interests and make plans together.',
+    availability: 'Live online',
+    description: 'Find local events and meet people who share your interests.',
     href: '/products/keenout/',
     action: 'Explore Keenout',
     website: 'https://www.keenout.com.au/',
@@ -12,19 +10,15 @@ export const products = {
   },
   heela: {
     name: 'Heela',
-    category: 'Software · Business',
     availability: 'In development',
-    audience: 'For businesses that take customer calls',
-    description: 'An AI phone receptionist designed to answer common questions and capture details for follow-up.',
+    description: 'An AI receptionist for businesses that need help answering calls.',
     href: '/products/heela/',
     action: 'Learn about Heela'
   },
   pronovo: {
     name: 'Pronovo',
-    category: 'Software · Learning',
-    availability: 'Free on the web',
-    audience: 'For people learning a language',
-    description: 'Build confidence with free lessons, pronunciation help and regular practice.',
+    availability: 'Free online',
+    description: 'Learn a language with lessons and pronunciation guides.',
     href: '/products/pronovo/',
     action: 'Explore Pronovo',
     website: 'https://www.pronovo.org/',
@@ -32,10 +26,8 @@ export const products = {
   },
   snipadoo: {
     name: 'Snipadoo',
-    category: 'Children’s activity books',
-    availability: 'Select paperbacks available',
-    audience: 'For children and their grown-ups',
-    description: 'Cut, colour and create together with hands-on activity books.',
+    availability: 'Paperbacks available',
+    description: 'Activity books for kids who like to cut, stick and colour.',
     href: 'https://www.snipadoo.com/',
     action: 'Browse Snipadoo books',
     artwork: { src: '/images/products/snipadoo.webp', width: 1200, height: 630 }

@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { products } from '../../data/products';
 
-const { name, href, website, availability } = products.keenout;
+const { name, href, website } = products.keenout;
 const crumbs: [string, string][] = [['Home', '/'], ['Products', '/products/'], [name, href]];
-const description = 'Find local events, meet people through shared interests and make real-life plans with Keenout.';
+const description = 'Find local events, meet people and make plans with Keenout.';
 const product = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -18,16 +18,10 @@ const product = {
 };
 ---
 <BaseLayout title="Keenout — Discover local events and make plans" description={description} structuredData={product} crumbs={crumbs}>
-  <PageHero eyebrow={`Social discovery · ${availability}`} title={name} intro={description} crumbs={crumbs} action={{ label: 'Find events on Keenout', href: new URL('discover', website).href }} />
-
-  <section class="section">
-    <div class="shell prose-grid">
-      <p class="eyebrow">How Keenout works</p>
-      <div class="prose">
-        <h2>Find something worth doing together.</h2>
-        <p>Browse local events and activities by interest. Meet people at events, connect with them on Keenout and make a plan to go out again.</p>
-        <p>Keenout also helps event organisers reach people who are looking for activities in their area.</p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title={name}
+    intro="Browse nearby events by interest. Meet people there, connect on Keenout and make another plan. If you run events, you can list them too."
+    crumbs={crumbs}
+    action={{ label: 'Find events on Keenout', href: new URL('discover', website).href }}
+  />
 </BaseLayout>

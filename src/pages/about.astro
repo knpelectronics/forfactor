@@ -1,25 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
----
-<BaseLayout title="About" description="Meet Forfactor Pty Ltd, the Australian company behind Keenout, Heela, Pronovo and Snipadoo.">
-  <PageHero title="About Forfactor" intro="Forfactor Pty Ltd is an independent Australian company building practical software and children’s activity books." />
-  <section class="section">
-    <div class="shell prose-grid">
-      <p class="eyebrow">Our work</p>
-      <div class="prose">
-        <h2>Start with something people want to do.</h2>
-        <p>Keenout helps people find local events and make plans. We’re developing Heela to help businesses handle phone calls. Pronovo makes language lessons and pronunciation practice available for free.</p>
-        <p>Snipadoo is our children’s activity-book brand. Its books give kids and grown-ups hands-on projects to make together.</p>
-        <p>Across the portfolio, we focus on making each product easy to use and improving it as we learn from the people who use it.</p>
-        <a class="button" href="/products/">Explore products</a>
-      </div>
-    </div>
 
-    <dl class="shell facts">
-      <div class="fact"><dt>Legal name</dt><dd>FORFACTOR PTY LTD</dd></div>
-      <div class="fact"><dt>ACN</dt><dd>704 173 624</dd></div>
-      <div class="fact"><dt>Based in</dt><dd>Australia</dd></div>
-    </dl>
-  </section>
+const description = 'Forfactor Pty Ltd is an Australian company that develops software and publishes children’s activity books under the Snipadoo name.';
+---
+<BaseLayout title="About" description={description}>
+  <PageHero title="About Forfactor" intro={description} action={{ label: 'View products', href: '/products/' }} />
 </BaseLayout>

@@ -5,7 +5,7 @@ import { products } from '../../data/products';
 
 const { name, href, availability } = products.heela;
 const crumbs: [string, string][] = [['Home', '/'], ['Products', '/products/'], [name, href]];
-const description = 'Heela is an AI phone receptionist in development for businesses that need help handling customer calls.';
+const description = 'Heela is an AI phone receptionist for businesses, currently in development.';
 const product = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -17,17 +17,12 @@ const product = {
 };
 ---
 <BaseLayout title="Heela — AI phone receptionist in development" description={description} structuredData={product} crumbs={crumbs}>
-  <PageHero eyebrow={`Business software · ${availability}`} title={name} intro={description} crumbs={crumbs} />
-
-  <section class="section">
-    <div class="shell prose-grid">
-      <p class="eyebrow">Product direction</p>
-      <div class="prose">
-        <h2>Help for busy teams answering calls.</h2>
-        <p>We’re designing Heela to answer routine enquiries, route calls and capture the details a team needs to follow up.</p>
-        <p>Heela has no public release. For product enquiries, email Forfactor.</p>
-        <a class="button" href="mailto:hello@forfactor.com?subject=Heela%20enquiry">Ask about Heela</a>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title={name}
+    intro="We’re building an AI phone receptionist to answer customer questions, route calls and take messages."
+    crumbs={crumbs}
+    action={{ label: 'Ask about Heela', href: 'mailto:hello@forfactor.com?subject=Heela%20enquiry' }}
+  >
+    <p class="product-status">{availability}</p>
+  </PageHero>
 </BaseLayout>

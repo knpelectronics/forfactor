@@ -11,9 +11,7 @@ const { product, heading: Heading } = Astro.props;
       : <span aria-hidden="true">Heela</span>}
   </div>
   <div class="product-content">
-    <p class="product-category">{product.category}</p>
     <Heading class="product-name">{product.name}</Heading>
-    <p class="product-audience">{product.audience}</p>
     <p class="product-description">{product.description}</p>
     <p class="product-status" data-available={product.name !== 'Heela'}>{product.availability}</p>
     <a class="card-link" href={product.href}>{product.action} <span aria-hidden="true">{product.name === 'Snipadoo' ? '↗' : '→'}</span></a>

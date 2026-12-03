@@ -3,11 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 ---
-<BaseLayout title="Products" description="Explore Forfactor’s software products Keenout, Heela and Pronovo, and our children’s activity-book brand Snipadoo.">
-  <PageHero eyebrow="Forfactor portfolio" title="Products" intro="Software for social discovery, business calls and language learning, alongside hands-on activity books for children." />
-  <div class="section products-intro">
-    <div class="shell">
-      <ProductGrid heading="h2" />
-    </div>
-  </div>
+<BaseLayout title="Products" description="Software from Keenout, Heela and Pronovo, and children’s activity books from Snipadoo.">
+  <PageHero title="Products">
+    <ProductGrid heading="h2" />
+  </PageHero>
 </BaseLayout>

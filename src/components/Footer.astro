@@ -8,8 +8,7 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="wordmark" href="/" aria-label="Forfactor home"><ForfactorLogo footer /></a>
-        <p class="footer-tagline">Useful tech. <em>Real life.</em></p>
-        <p class="footer-details">FORFACTOR PTY LTD<br />ACN 704 173 624 · Australia</p>
+        <p class="footer-details">Forfactor Pty Ltd<br />ACN 704 173 624 · Australia</p>
       </div>
       <div class="footer-col">
         <h2>Company</h2>
@@ -18,15 +17,13 @@ const year = new Date().getFullYear();
       </div>
       <div class="footer-col">
         <h2>Products</h2>
-        <a href="/products/">All products</a>
         {Object.values(products).map((product) => <a href={product.href}>{product.name}</a>)}
       </div>
       <div class="footer-col footer-contact">
         <h2>Contact</h2>
         <a href="mailto:hello@forfactor.com">hello@forfactor.com</a>
-        <a href="/contact/">Contact details</a>
       </div>
     </div>
-    <p class="footer-bottom">© {year} Forfactor Pty Ltd. All rights reserved.</p>
+    <p class="footer-bottom">© {year} Forfactor</p>
   </div>
 </footer>

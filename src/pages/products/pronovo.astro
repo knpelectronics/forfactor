@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { products } from '../../data/products';
 
-const { name, href, website, availability } = products.pronovo;
+const { name, href, website } = products.pronovo;
 const crumbs: [string, string][] = [['Home', '/'], ['Products', '/products/'], [name, href]];
-const description = 'Practise a language with Pronovo’s free lessons, pronunciation guides and review exercises.';
+const description = 'Free language lessons and pronunciation guides from Pronovo.';
 const product = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -18,16 +18,10 @@ const product = {
 };
 ---
 <BaseLayout title="Pronovo — Free language learning and pronunciation" description={description} structuredData={product} crumbs={crumbs}>
-  <PageHero eyebrow={`Language learning · ${availability}`} title={name} intro={description} crumbs={crumbs} action={{ label: 'Start learning on Pronovo', href: new URL('app/get-started/', website).href }} />
-
-  <section class="section">
-    <div class="shell prose-grid">
-      <p class="eyebrow">How Pronovo works</p>
-      <div class="prose">
-        <h2>Build a language practice you can keep up.</h2>
-        <p>Work through lessons at your own pace and return to review what you’ve learned. Look up pronunciation when you need help saying a word or phrase.</p>
-        <p>Pronovo is free to use in your browser and keeps your learning progress on your device.</p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title={name}
+    intro="Take free language lessons in your browser or look up how to say a word or phrase. Pronovo saves your progress on your device."
+    crumbs={crumbs}
+    action={{ label: 'Start learning on Pronovo', href: new URL('app/get-started/', website).href }}
+  />
 </BaseLayout>

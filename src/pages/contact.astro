@@ -2,22 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Contact" description="Email Forfactor Pty Ltd about the company, its products or partnerships.">
-  <PageHero title="Contact Forfactor" intro="Email us for company, product and partnership enquiries." />
-
-  <section class="section" aria-labelledby="email">
-    <div class="shell">
-      <div class="contact-card">
-        <h2 class="eyebrow" id="email">Email Forfactor</h2>
-        <a class="email-link" href="mailto:hello@forfactor.com">hello@forfactor.com</a>
-        <p>Include the product name if your enquiry is about a specific product.</p>
-      </div>
-
-      <dl class="facts">
-        <div class="fact"><dt>Company</dt><dd>FORFACTOR PTY LTD</dd></div>
-        <div class="fact"><dt>ACN</dt><dd>704 173 624</dd></div>
-        <div class="fact"><dt>Based in</dt><dd>Australia</dd></div>
-      </dl>
-    </div>
-  </section>
+<BaseLayout title="Contact" description="Contact Forfactor at hello@forfactor.com.">
+  <PageHero title="Contact">
+    <a class="email-link" href="mailto:hello@forfactor.com">hello@forfactor.com</a>
+  </PageHero>
 </BaseLayout>
